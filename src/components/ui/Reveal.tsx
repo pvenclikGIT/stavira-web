@@ -6,10 +6,10 @@ import { cn } from "@/lib/utils";
 interface RevealProps {
   children: React.ReactNode;
   className?: string;
-  delay?: number; // ms
+  delay?: number;
   direction?: "up" | "left" | "right" | "fade";
   threshold?: number;
-  as?: keyof JSX.IntrinsicElements;
+  as?: keyof React.JSX.IntrinsicElements;
 }
 
 export function Reveal({
@@ -26,7 +26,6 @@ export function Reveal({
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
-
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry?.isIntersecting) {
@@ -36,7 +35,6 @@ export function Reveal({
       },
       { threshold, rootMargin: "0px 0px -40px 0px" },
     );
-
     observer.observe(el);
     return () => observer.disconnect();
   }, [threshold]);
@@ -50,7 +48,7 @@ export function Reveal({
 
   return (
     <Tag
-      ref={ref as React.RefObject<HTMLDivElement>}
+      ref={ref as React.Ref<HTMLDivElement>}
       className={cn(className)}
       style={{
         opacity: visible ? 1 : 0,
