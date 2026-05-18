@@ -9,7 +9,6 @@ interface RevealProps {
   delay?: number;
   direction?: "up" | "left" | "right" | "fade";
   threshold?: number;
-  as?: keyof React.JSX.IntrinsicElements;
 }
 
 export function Reveal({
@@ -18,9 +17,8 @@ export function Reveal({
   delay = 0,
   direction = "up",
   threshold = 0.1,
-  as: Tag = "div",
 }: RevealProps) {
-  const ref = useRef<HTMLElement>(null);
+  const ref = useRef<HTMLDivElement>(null);
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
@@ -47,8 +45,8 @@ export function Reveal({
   }[direction];
 
   return (
-    <Tag
-      ref={ref as React.Ref<HTMLDivElement>}
+    <div
+      ref={ref}
       className={cn(className)}
       style={{
         opacity: visible ? 1 : 0,
@@ -58,6 +56,6 @@ export function Reveal({
       }}
     >
       {children}
-    </Tag>
+    </div>
   );
 }
